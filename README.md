@@ -15,7 +15,7 @@
    ```
 2. Update `src/main/resources/application.properties` with your credentials.
 3. Run the app: `mvn spring-boot:run`.
-4. Visit `http://localhost:8080`.
+4. Visit `http://localhost:80`.
 5. Admin login: `admin@rbs.local` / `admin123`.
 
 ## Notes
