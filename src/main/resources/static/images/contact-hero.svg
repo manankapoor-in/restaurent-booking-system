@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#00c6ff"/>
+      <stop offset="1" stop-color="#0072ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g1)" />
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+    <text x="60" y="120" font-size="48" font-weight="700">Contact TableMate</text>
+    <text x="60" y="180" font-size="20">We’re here to help — reach out and we’ll respond as soon as we can</text>
+  </g>
+  <g transform="translate(720,200)">
+    <rect x="0" y="0" width="360" height="220" rx="18" fill="#fff" opacity="0.06" />
+    <g transform="translate(30,30)" fill="#fff">
+      <rect x="0" y="0" width="80" height="60" rx="8" fill="#fff" opacity="0.08" />
+      <path d="M100 12 H220 a8 8 0 0 1 8 8 V80 a8 8 0 0 1-8 8 H100 a8 8 0 0 1-8-8 V20 a8 8 0 0 1 8-8z" fill="#fff" opacity="0.08"/>
+    </g>
+  </g>
+</svg>

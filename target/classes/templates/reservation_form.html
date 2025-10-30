@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: layout(~{::body})}">
+<body>
+<div class="container py-5">
+  <h2 class="mb-4 text-center fw-bold"><i class="fa-regular fa-calendar-check me-2"></i>Reserve a Table</h2>
+
+  <!-- Reservation Form -->
+  <div class="card shadow-sm p-4 mb-5">
+    <form th:action="@{/reservations/check}" method="post" th:object="${form}" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Date</label>
+        <input class="form-control" th:field="*{date}" type="date" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Time</label>
+        <input class="form-control" th:field="*{time}" type="time" step="3600" required />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-semibold">Party Size</label>
+        <input class="form-control" th:field="*{partySize}" type="number" min="1" required />
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-center mt-3">
+        <button class="btn btn-primary px-4" type="submit"><i class="fa-solid fa-magnifying-glass me-2"></i>Check Availability</button>
+        <a class="btn btn-outline-secondary px-4" th:href="@{/}">Cancel</a>
+      </div>
+    </form>
+    <div th:if="${error}" class="alert alert-danger mt-3 text-center" th:text="${error}"></div>
+  </div>
+
+  <!-- Available Tables -->
+  <div th:if="${available}">
+    <h4 class="mb-3 text-center fw-semibold">Available Tables</h4>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" th:each="t : ${available}">
+        <div class="card h-100 shadow-sm border-0 hover-shadow transition">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title fw-bold"><i class="fa-solid fa-chair me-2"></i><span th:text="${t.code}">Table A1</span></h5>
+              <p class="card-text text-muted mb-3">Capacity: <span th:text="${t.capacity}">4</span></p>
+            </div>
+            <form th:action="@{/reservations/create}" method="post" class="mt-auto">
+              <input type="hidden" name="tableId" th:value="${t.id}" />
+              <input type="hidden" name="date" th:value="${form.date}" />
+              <input type="hidden" name="time" th:value="${form.time}" />
+              <input type="hidden" name="partySize" th:value="${form.partySize}" />
+
+              <div class="mb-2">
+                <input class="form-control" name="customerName" placeholder="Your name" required />
+              </div>
+              <div class="mb-2">
+                <input class="form-control" name="customerEmail" type="email" placeholder="Email" required />
+              </div>
+              <div class="mb-2">
+                <input class="form-control" name="customerPhone" placeholder="Phone" />
+              </div>
+              <button class="btn btn-success w-100 fw-semibold" type="submit">
+                <i class="fa-regular fa-circle-check me-2"></i>Book Now
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Modern card hover effect */
+.hover-shadow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.transition {
+  transition: all 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .card-body input {
+    font-size: 0.95rem;
+  }
+}
+</style>
+</body>
+</html>

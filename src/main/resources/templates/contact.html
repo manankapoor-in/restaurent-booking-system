@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/_layout :: layout(~{::section})">
+
+<section class="contact-hero py-5 bg-light">
+  <div class="container-fluid px-4">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h2 class="display-6 fw-bold">Get in touch with TableMate</h2>
+        <p class="lead">
+          We'd love to hear from you — for support, partnerships, or feedback. Reach us through any of the channels below or drop a message using the contact form.
+        </p>
+
+        <div class="card shadow-sm contact-card mb-4">
+          <div class="card-body">
+            <h5>Contact Information</h5>
+            <p class="mb-1"><strong>Email:</strong> <a href="mailto:support@tablemate.in">support@tablemate.in</a></p>
+            <p class="mb-1"><strong>Phone:</strong> +91 80 1234 5678</p>
+            <p class="mb-0"><strong>Address:</strong> 21, MG Road, Bengaluru, Karnataka, 560001, India</p>
+          </div>
+        </div>
+
+        <h5>Send us a message</h5>
+        <form id="contactForm" class="row g-2" th:action="@{/contact}" method="post" th:object="${form}" novalidate>
+          <div class="col-12 col-md-6">
+            <input class="form-control" th:field="*{name}" placeholder="Your name" required />
+          </div>
+          <div class="col-12 col-md-6">
+            <input class="form-control" th:field="*{email}" type="email" placeholder="Your email" required />
+          </div>
+          <div class="col-12">
+            <input class="form-control" th:field="*{subject}" placeholder="Subject" />
+          </div>
+          <div class="col-12">
+            <textarea class="form-control" th:field="*{message}" rows="5" placeholder="Your message" required></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit" id="sendBtn">Send message</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-6 d-flex align-items-center justify-content-center">
+        <!-- Centered notifications container -->
+        <div id="notifyContainer" class="text-center w-100">
+          <!-- Sending spinner -->
+          <div id="sendingOverlay" class="overlay animate-hidden">
+            <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+              <span class="visually-hidden">Sending...</span>
+            </div>
+            <p class="mt-3 fs-5">Sending your message...</p>
+          </div>
+
+          <!-- Success animation -->
+          <div id="successAnim" class="overlay animate-hidden">
+            <svg class="tick" viewBox="0 0 70 70" width="160" height="160">
+              <circle cx="35" cy="35" r="30" fill="none" stroke="#e6f7ef" stroke-width="6" />
+              <path class="tick-mark" fill="none" stroke="#0f5132" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M20 36 L32 48 L52 24" />
+            </svg>
+            <div class="mt-3">
+              <h4>Message sent successfully!</h4>
+              <p class="text-muted">Thanks — we’ll respond shortly.</p>
+            </div>
+          </div>
+
+          <!-- Error animation -->
+          <div id="errorAnim" class="overlay animate-hidden">
+            <svg class="cross" viewBox="0 0 70 70" width="160" height="160">
+              <circle cx="35" cy="35" r="30" fill="none" stroke="#ffecec" stroke-width="6" />
+              <path class="cross-line1" d="M24 24 L46 46" stroke="#7f1d1d" stroke-width="6" stroke-linecap="round" />
+              <path class="cross-line2" d="M46 24 L24 46" stroke="#7f1d1d" stroke-width="6" stroke-linecap="round" />
+            </svg>
+            <div class="mt-3">
+              <h4 class="text-danger">Failed to send</h4>
+              <p class="text-muted">Please check the form and try again.</p>
+            </div>
+          </div>
+
+          <p class="mt-4">We typically respond within 24 hours. <br> For urgent issues call +91 80 1234 5678.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .overlay {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2rem;
+    border-radius: 1rem;
+    z-index: 2000;
+    text-align: center;
+  }
+
+  .animate-hidden { display: none; opacity: 0; transition: opacity 0.3s ease; }
+  .animate-show { display: flex !important; opacity: 1; }
+</style>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+(function(){
+  var form = document.getElementById('contactForm');
+  var sendBtn = document.getElementById('sendBtn');
+  var sendingOverlay = document.getElementById('sendingOverlay');
+
+  // Show sending overlay when submitting
+  form.addEventListener('submit', function(){
+    sendBtn.disabled = true;
+    sendingOverlay.classList.remove('animate-hidden');
+    sendingOverlay.classList.add('animate-show');
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var success = params.has('sent');
+  var contactError = /*[[${contactError}]]*/ false;
+
+  function show(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.classList.remove('animate-hidden');
+    el.classList.add('animate-show');
+  }
+  function hide(id){
+    var el = document.getElementById(id);
+    if(el){
+      el.classList.remove('animate-show');
+      el.classList.add('animate-hidden');
+    }
+  }
+
+  // Handle post-redirect notifications
+  if(success){
+    hide('sendingOverlay');
+    show('successAnim');
+    setTimeout(function(){ hide('successAnim'); }, 4000);
+    if(window.history && window.history.replaceState){
+      var url = new URL(window.location.href);
+      url.searchParams.delete('sent');
+      window.history.replaceState({}, document.title, url.toString());
+    }
+  } else if(contactError){
+    hide('sendingOverlay');
+    show('errorAnim');
+    setTimeout(function(){ hide('errorAnim'); }, 4000);
+  }
+})();
+/*]]>*/
+</script>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body style="font-family: Arial, sans-serif; background-color: #f8f9fa; padding: 20px;">
+  <div style="max-width: 600px; margin: auto; background: white; border-radius: 8px; padding: 30px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <div style="text-align: center; margin-bottom: 20px;">
+      <i class="fa-regular fa-circle-check" style="color: #198754; font-size: 3rem;"></i>
+      <h2 style="margin-top: 10px;">Message Received!</h2>
+      <p style="color: #6c757d;">Thanks for contacting TableMate, <span th:text="${name}"></span>!</p>
+    </div>
+
+    <div style="border-top: 1px solid #dee2e6; padding-top: 20px;">
+      <p style="margin-bottom: 5px;"><strong>Your Message:</strong></p>
+      <p th:utext="${message}"></p>
+    </div>
+
+    <div style="margin-top: 30px; text-align: center; color: #6c757d;">
+      <p>We’ll get back to you shortly. For urgent issues, call +91 80 1234 5678.</p>
+      <p><a href="https://tablemate.in" style="color: #0d6efd; text-decoration: none;">Visit TableMate</a></p>
+    </div>
+  </div>
+</body>
+</html>

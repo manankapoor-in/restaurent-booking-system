@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - TableMate</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial, sans-serif; line-height: 1.6; }
+        .email-container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(90deg, #ff7a18 0%, #af002d 50%, #5f0a87 100%); padding: 20px; text-align: center; }
+        .header img { max-width: 150px; }
+        .header h1 { color: #ffffff; margin: 10px 0 0; font-size: 28px; }
+        .content { padding: 30px 20px; background: #ffffff; }
+        .booking-details { background: #f8f9fa; border-radius: 8px; padding: 20px; margin: 20px 0; }
+        .booking-details h3 { margin-top: 0; color: #2d3748; }
+        .detail-row { margin: 10px 0; }
+        .detail-label { color: #4a5568; font-weight: bold; }
+        .footer { text-align: center; padding: 20px; color: #718096; font-size: 14px; }
+        .cta-button { display: inline-block; padding: 12px 24px; background: #ff5a1f; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; margin: 20px 0; }
+        @media only screen and (max-width: 480px) {
+            .header h1 { font-size: 24px; }
+            .content { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1><i>TableMate</i></h1>
+        </div>
+        <div class="content">
+            <h2>Booking Confirmation</h2>
+            <p>Dear <strong>[[${name}]]</strong>,</p>
+            <p>Thank you for choosing TableMate! Your table reservation has been confirmed.</p>
+            
+            <div class="booking-details">
+                <h3>Reservation Details</h3>
+                <div class="detail-row">
+                    <span class="detail-label">Date:</span> [[${date}]]
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Time:</span> [[${time}]]
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Party Size:</span> [[${partySize}]] people
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Table:</span> [[${tableName}]]
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Reference:</span> #[[${bookingRef}]]
+                </div>
+            </div>
+
+            <p>We're excited to welcome you to TableMate! If you need to make any changes to your reservation, please contact us.</p>
+            
+            <a href="[[${manageUrl}]]" class="cta-button">Manage Booking</a>
+
+            <p>Need help? Feel free to:</p>
+            <ul>
+                <li>Call us at: +91 80 1234 5678</li>
+                <li>Email us at: support@tablemate.in</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>TableMate Restaurant<br>
+            21, MG Road, Bengaluru, Karnataka, 560001, India</p>
+            <p style="color: #a0aec0;">This email was sent to [[${email}]] regarding your TableMate reservation.</p>
+        </div>
+    </div>
+</body>
+</html>

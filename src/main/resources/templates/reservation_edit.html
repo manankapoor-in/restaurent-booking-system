@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: layout(~{::body})}">
+<body>
+<h3 class="mb-3"><i class="fa-regular fa-pen-to-square"></i> Edit Reservation</h3>
+
+<form th:action="@{/admin/reservations/{id}/edit(id=${reservation.id})}" 
+      th:object="${reservation}" method="post" class="row g-3">
+
+  <div class="col-md-4">
+    <label class="form-label">Customer Name</label>
+    <input type="text" th:field="*{customerName}" class="form-control"  />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Email</label>
+    <input type="email" th:field="*{customerEmail}" class="form-control"  />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Phone</label>
+    <input type="text" th:field="*{customerPhone}" class="form-control" />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Date</label>
+    <input type="date" th:field="*{date}" class="form-control"  />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Time</label>
+    <input type="time" th:field="*{time}" class="form-control"  />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Party Size</label>
+    <input type="number" th:field="*{partySize}" class="form-control" min="1"  />
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Table</label>
+	<select th:field="*{tableRef.id}" class="form-select">
+	    <option th:each="t : ${tables}"
+	            th:value="${t.id}"
+	            th:text="|${t.code} (${t.capacity})|"
+	            th:selected="${reservation.tableRef != null} ? ${t.id} == ${reservation.tableRef.id} : false">
+	    </option>
+	</select>
+  </div>
+
+  <div class="col-12 mt-3 d-flex gap-2">
+    <button class="btn btn-success" type="submit"><i class="fa-regular fa-circle-check"></i> Save Changes</button>
+    <a class="btn btn-outline-secondary" th:href="@{/admin/reservations}">Cancel</a>
+  </div>
+</form>
+</body>
+</html>

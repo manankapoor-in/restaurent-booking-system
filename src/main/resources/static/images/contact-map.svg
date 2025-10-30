@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="g3" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffd6a5"/>
+      <stop offset="1" stop-color="#ffb4a2"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" rx="12" fill="#fff" />
+  <g transform="translate(20,18)" stroke="#111827" stroke-width="0.8" fill="none">
+    <path d="M10 10 L40 20 L70 10 L100 30 L140 20" stroke="#cbd5e1"/>
+    <circle cx="90" cy="70" r="18" fill="url(#g3)" stroke="#fb923c" stroke-width="1.2" />
+    <path d="M90 56 L90 84" stroke="#7c2d12" stroke-width="1.2"/>
+  </g>
+  <g fill="#0b1220" font-family="Arial, Helvetica, sans-serif">
+    <text x="14" y="168" font-size="12">Find us on the map</text>
+  </g>
+</svg>

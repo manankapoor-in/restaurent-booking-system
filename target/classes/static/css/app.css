@@ -1,0 +1,47 @@
+.hero {
+	background: linear-gradient(180deg, #f8fbff, #eaf2ff);
+	border-radius: 12px;
+	box-shadow: 0 6px 20px rgba(13, 71, 161, 0.08);
+}
+.card .fa-chair { margin-right: .4rem; }
+.navbar-brand { font-weight: 800; letter-spacing: .6px; color: #ffffff !important; }
+.navbar-custom {
+	background: linear-gradient(90deg, #ff7a18 0%, #af002d 50%, #5f0a87 100%);
+}
+.btn-primary { background-color: #ff5a1f; border-color: #ff5a1f; }
+footer { background: linear-gradient(90deg, #5f0a87, #af002d); color: #fff; }
+footer a { color: rgba(255,255,255,0.85); }
+
+/* make footer text slightly smaller on mobile */
+@media (max-width: 576px) {
+	footer .small { font-size: 12px; }
+}
+
+/* Contact page specific */
+.contact-hero { background: linear-gradient(180deg,#fff9f6,#fff); }
+.contact-card { border: none; }
+.contact-hero .form-control { box-shadow: none; }
+
+.contact-hero .ratio img, .contact-hero .img-fluid { width: 100%; height: 100%; object-fit: cover; }
+.object-fit-cover { object-fit: cover; }
+
+/* Notification / animation styles for contact page */
+.notify { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.notify svg { display:block; }
+.animate-hidden { opacity:0; transform:scale(0.9); transition:opacity .32s ease, transform .28s cubic-bezier(.2,.9,.3,1); }
+.animate-show { opacity:1; transform:scale(1); }
+
+/* Tick animation */
+.tick { overflow:visible; }
+.tick .tick-mark { stroke-dasharray: 80; stroke-dashoffset: 80; animation: drawTick .45s ease .12s forwards; }
+@keyframes drawTick { to { stroke-dashoffset: 0; } }
+
+/* Cross animation */
+.cross { overflow:visible; }
+.cross .cross-line1, .cross .cross-line2 { stroke-dasharray: 40; stroke-dashoffset: 40; animation: drawCross .36s ease .08s forwards; }
+@keyframes drawCross { to { stroke-dashoffset: 0; } }
+
+/* small responsive tweaks */
+@media (max-width: 768px) {
+	.notify svg { width: 120px; height: 120px; }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_layout :: layout(~{::body})}">
+<body>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="text-center mb-4">
+        <i class="fa-regular fa-circle-check text-success" style="font-size: 4rem; animation: fadeInDown 0.5s ease-out"></i>
+        <h2 class="mt-3" style="animation: fadeIn 0.5s ease-out 0.3s both">Reservation Confirmed!</h2>
+      </div>
+
+      <div class="card shadow-sm" style="animation: fadeIn 0.5s ease-out 0.5s both">
+        <div class="card-body">
+          <div class="mb-4">
+            <p class="lead text-center mb-0">Thank you for choosing TableMate!</p>
+            <p class="text-muted text-center">A confirmation email has been sent to <span th:text="${reservation.customerEmail}"></span></p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="fa-regular fa-user text-primary me-2"></i>
+                <div>
+                  <small class="text-muted d-block">Guest Name</small>
+                  <strong th:text="${reservation.customerName}">Guest</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="fa-regular fa-users text-primary me-2"></i>
+                <div>
+                  <small class="text-muted d-block">Party Size</small>
+                  <strong><span th:text="${reservation.partySize}">2</span> people</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="fa-regular fa-calendar text-primary me-2"></i>
+                <div>
+                  <small class="text-muted d-block">Date</small>
+                  <strong th:text="${#temporals.format(reservation.date, 'EEEE, d MMMM yyyy')}">Date</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="fa-regular fa-clock text-primary me-2"></i>
+                <div>
+                  <small class="text-muted d-block">Time</small>
+                  <strong th:text="${#temporals.format(reservation.time, 'h:mm a')}">Time</strong>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="d-flex align-items-center">
+                <i class="fa-solid fa-table text-primary me-2"></i>
+                <div>
+                  <small class="text-muted d-block">Table</small>
+                  <strong th:text="${reservation.tableRef.code}">Table</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <a class="btn btn-outline-primary" th:href="@{/}">
+              <i class="fa-solid fa-home me-2"></i>Back to Home
+            </a>
+            <a class="btn btn-primary" href="#" onclick="window.print()">
+              <i class="fa-solid fa-print me-2"></i>Print Details
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4 text-muted" style="animation: fadeIn 0.5s ease-out 0.7s both">
+        <p><i class="fa-regular fa-clock me-1"></i>Please note: Your table will be held for 15 minutes from your booking time.</p>
+        <p class="mb-0"><i class="fa-regular fa-envelope me-1"></i>Need help? Contact us at <a href="mailto:support@tablemate.in">support@tablemate.in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</body>
+</html>

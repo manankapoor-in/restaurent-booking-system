@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/_layout :: layout(~{::body})">
+<body style="margin:0; font-family: 'Segoe UI', sans-serif;">
+
+  <div style="display:flex; height:100vh; overflow:hidden;">
+    <!-- Left side: Login Form -->
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; background:#fff;">
+      <div style="width:90%; max-width:400px; text-align:center;">
+        <!-- Logo / Title -->
+        <div style="margin-bottom:2rem;">
+          <i class="fa-solid fa-utensils fa-4x text-primary mb-2"></i>
+          <h2 style="font-weight:700;">TableMate</h2>
+          <p style="color:#555;">Login to manage your reservations</p>
+        </div>
+
+        <!-- Alerts -->
+        <div th:if="${param.registered}" class="alert alert-success">Registration successful. Please login.</div>
+        <div th:if="${param.error}" class="alert alert-danger">Invalid credentials, please try again.</div>
+        <div th:if="${param.expired}" class="alert alert-warning">Your previous session expired.</div>
+
+        <!-- Form -->
+        <form method="post" th:action="@{/login}" style="text-align:left;">
+          <div class="mb-3">
+            <label for="username" class="form-label">Email</label>
+            <input id="username" class="form-control form-control-lg" name="username" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" class="form-control form-control-lg" name="password" type="password" placeholder="Enter password" required />
+          </div>
+
+          <button class="btn btn-primary w-100 btn-lg position-relative" type="submit" id="loginBtn">
+            <span id="btnText">Login</span>
+            <span id="btnSpinner" class="spinner-border spinner-border-sm text-light ms-2" role="status" style="display:none;"></span>
+          </button>
+        </form>
+
+        <div class="mt-3 text-center">
+          <small style="color:#555;">Don't have an account? <a th:href="@{/register}">Register here</a></small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right side: Illustration -->
+    <div style="flex:1; background:#4f8ef7; display:flex; align-items:center; justify-content:center; color:#fff; flex-direction:column; text-align:center; padding:2rem;">
+      <h1 style="font-size:3rem; font-weight:700;">Welcome Back!</h1>
+      <p style="max-width:300px; margin-top:1rem;">Manage your dining experience seamlessly with TableMate. Book, track, and enjoy your meals effortlessly.</p>
+      <i class="fa-solid fa-plate-wheat fa-6x mt-4"></i>
+    </div>
+  </div>
+
+  <script>
+    const form = document.querySelector('form');
+    const btn = document.getElementById('loginBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+
+    form.addEventListener('submit', () => {
+      btn.disabled = true;
+      btnText.textContent = 'Logging in...';
+      btnSpinner.style.display = 'inline-block';
+    });
+  </script>
+
+  <style>
+    body { margin:0; }
+    .form-control:focus { box-shadow:0 0 0 0.25rem rgba(79,142,247,0.25); border-color:#4f8ef7; }
+    .alert { border-radius:8px; }
+    button:disabled { cursor:not-allowed; }
+  </style>
+
+</body>
+</html>
