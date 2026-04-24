@@ -4,7 +4,7 @@
 - Responsive UI (Bootstrap 5), attractive icons (Font Awesome)
 - Public booking: check availability → pick table → confirm
 - Admin: dashboard, CRUD tables, view/cancel reservations
-- Auth: form login, roles USER/ADMIN; seeded admin
+- Auth: form login, roles USER/ADMIN seeded admin
 - Validation: server-side (email, phone, party size)
 - MySQL via JPA (Hibernate)
 
